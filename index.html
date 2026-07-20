@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zhiya Jin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;900&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--mint:#7BC4A0;--mint-light:#B8DFD0;--pink:#E87DA0;--pink-light:#F5C6D8;--cream:#FDF8F2;--black:#1A1A1A;--white:#FFFFFF;--yellow:#F5D547;--sage:#A8C5A0}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--black);overflow-x:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;background:var(--cream);border-bottom:2px solid var(--black);position:sticky;top:0;z-index:100}
+.nav-name{font-family:'Inter',sans-serif;font-size:15px;font-weight:900;color:var(--black);letter-spacing:0.12em;text-transform:uppercase}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;font-size:11px;color:var(--black);letter-spacing:0.08em;text-transform:uppercase;font-weight:500}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;border-bottom:2px solid var(--black)}
+.hero-left{background:var(--mint);padding:60px 48px;display:flex;flex-direction:column;justify-content:center;border-right:2px solid var(--black);position:relative;overflow:hidden}
+.doodle-star{position:absolute;font-size:40px;color:rgba(0,0,0,0.12);font-family:'Caveat',cursive}
+.hero-eyebrow{font-family:'Caveat',cursive;font-size:18px;color:rgba(0,0,0,0.55);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'✦';font-size:14px}
+.hero-name-big{font-family:'Inter',sans-serif;font-size:clamp(52px,7vw,88px);font-weight:900;line-height:0.95;letter-spacing:0.04em;color:var(--black);text-transform:uppercase;margin-bottom:4px}
+.hero-name-big em{font-style:normal;color:var(--white)}
+.hero-tagline{font-family:'Caveat',cursive;font-size:20px;color:var(--black);opacity:0.7;margin-top:20px;line-height:1.5;max-width:320px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pill{background:var(--white);border:2px solid var(--black);color:var(--black);font-size:11px;padding:6px 14px;border-radius:20px;font-weight:500;letter-spacing:0.04em;box-shadow:2px 2px 0 var(--black)}
+.hero-cta{margin-top:36px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--pink);color:var(--white);padding:12px 28px;border:2px solid var(--black);border-radius:4px;text-decoration:none;font-size:13px;font-weight:500;box-shadow:3px 3px 0 var(--black);transition:transform 0.15s,box-shadow 0.15s;display:inline-block}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black)}
+.btn-ghost{font-family:'Caveat',cursive;font-size:18px;color:var(--black);text-decoration:none;border-bottom:2px solid var(--black)}
+.hero-right{background:var(--pink-light);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:40px}
+.hero-avatar-wrap{width:300px;height:380px;border-radius:16px;border:3px solid var(--black);overflow:hidden;box-shadow:8px 8px 0 var(--black);position:relative;z-index:2}
+.hero-avatar-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.doodle{position:absolute;font-family:'Caveat',cursive}
+.d1{top:12%;left:6%;font-size:28px;color:var(--mint);transform:rotate(-15deg)}
+.d2{bottom:14%;right:8%;font-size:22px;color:var(--black);opacity:0.3;transform:rotate(10deg)}
+.d3{top:55%;left:4%;font-size:18px;color:var(--pink);transform:rotate(-8deg)}
+.d4{top:18%;right:6%;font-size:36px;color:var(--black);opacity:0.12}
+.section-eyebrow{font-family:'Caveat',cursive;font-size:18px;color:var(--pink);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.section-eyebrow::before{content:'→'}
+.section-heading{font-family:'Inter',sans-serif;font-size:clamp(28px,3.5vw,42px);font-weight:900;color:var(--black);line-height:1.05;letter-spacing:-0.01em;text-transform:uppercase}
+#about{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--black)}
+.about-left{background:var(--cream);padding:64px 48px;border-right:2px solid var(--black)}
+.about-headline{font-family:'Playfair Display',serif;font-size:clamp(24px,2.8vw,36px);font-weight:700;color:var(--black);line-height:1.2;margin-bottom:24px}
+.about-headline em{font-style:italic;color:var(--pink)}
+.about-body{font-size:14px;color:#555;line-height:1.9}
+.about-body p+p{margin-top:14px}
+.about-contact{margin-top:28px}
+.about-contact p{font-family:'Caveat',cursive;font-size:17px;color:var(--black);opacity:0.65;margin-top:6px}
+.about-right{background:var(--yellow);padding:64px 48px;position:relative;overflow:hidden}
+.interests-list{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.interest-row{display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,0.5);border:2px solid var(--black);border-radius:8px;padding:14px 18px;box-shadow:3px 3px 0 var(--black)}
+.interest-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.interest-text{font-size:13px;font-weight:500;color:var(--black);line-height:1.4}
+#work{border-bottom:2px solid var(--black)}
+.work-header{padding:48px 48px 32px;background:var(--white);border-bottom:2px solid var(--black);display:flex;align-items:flex-end;gap:20px}
+.work-squiggle{font-family:'Caveat',cursive;font-size:32px;color:var(--mint);margin-left:auto}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.work-card{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer;display:block;text-decoration:none;border-right:2px solid var(--black)}
+.work-card:last-child{border-right:none}
+.work-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s}
+.work-card:hover img{transform:scale(1.06)}
+.work-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,26,0.85) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.work-tag{display:inline-block;background:var(--mint);color:var(--black);font-family:'Caveat',cursive;font-size:14px;padding:3px 10px;border-radius:20px;margin-bottom:6px;border:1px solid var(--black)}
+.work-title-text{font-family:'Inter',sans-serif;font-size:16px;color:var(--white);font-weight:700;text-transform:uppercase;letter-spacing:0.02em}
+.work-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid var(--black);opacity:0;transition:opacity 0.3s;box-shadow:3px 3px 0 var(--black)}
+.work-card:hover .work-play{opacity:1}
+#experience{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--black)}
+.exp-left{background:var(--black);padding:64px 48px;border-right:2px solid var(--black)}
+.exp-item{position:relative;padding-left:28px;margin-bottom:36px}
+.exp-item::before{content:'★';position:absolute;left:0;top:2px;font-size:14px;color:var(--pink);font-family:'Caveat',cursive}
+.exp-period{font-family:'Caveat',cursive;font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:4px}
+.exp-role{font-size:15px;font-weight:600;color:white;margin-bottom:3px}
+.exp-company{font-size:12px;color:var(--mint);margin-bottom:10px}
+.exp-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.75}
+.exp-right{background:var(--mint-light);padding:64px 48px;display:flex;flex-direction:column;justify-content:center}
+.edu-card{background:var(--white);border:2px solid var(--black);border-radius:12px;padding:24px;margin-bottom:16px;box-shadow:4px 4px 0 var(--black)}
+.edu-school{font-family:'Inter',sans-serif;font-size:16px;font-weight:900;color:var(--black);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.02em}
+.edu-degree{font-size:12px;color:#666;margin-bottom:3px}
+.edu-period{font-family:'Caveat',cursive;font-size:14px;color:var(--pink)}
+.edu-badge{display:inline-block;background:var(--black);color:white;font-size:10px;padding:3px 10px;border-radius:20px;margin-top:10px;font-weight:500;letter-spacing:0.04em}
+#research{background:var(--pink-light);padding:64px 48px;border-bottom:2px solid var(--black)}
+.research-intro{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.research-card{background:var(--white);border:2px solid var(--black);border-radius:12px;padding:24px 20px;box-shadow:4px 4px 0 var(--black);transition:transform 0.2s,box-shadow 0.2s}
+.research-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--black)}
+.research-num{font-family:'Caveat',cursive;font-size:48px;font-weight:700;color:var(--mint);line-height:1;margin-bottom:10px}
+.research-area{font-size:13px;font-weight:600;color:var(--black);line-height:1.4;margin-bottom:6px}
+.research-desc{font-size:11px;color:#777;line-height:1.6}
+#connect{display:grid;grid-template-columns:1fr 1fr}
+.connect-left{background:var(--mint);padding:64px 48px;border-right:2px solid var(--black);position:relative;overflow:hidden}
+.connect-left::after{content:'✦ ✦ ✦';position:absolute;bottom:24px;right:24px;font-size:20px;color:rgba(0,0,0,0.1);letter-spacing:8px}
+.connect-intro{font-family:'Caveat',cursive;font-size:18px;color:rgba(0,0,0,0.65);line-height:1.6;margin-bottom:32px;max-width:340px}
+.booking-card{background:var(--white);border:2px solid var(--black);border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:3px 3px 0 var(--black);transition:transform 0.15s,box-shadow 0.15s}
+.booking-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black)}
+.booking-icon{font-size:24px}
+.booking-name{font-size:14px;font-weight:600;color:var(--black)}
+.booking-desc{font-size:11px;color:#777;margin-top:2px}
+.booking-arr{margin-left:auto;font-size:18px;color:var(--black);opacity:0.4}
+.cta-email{display:inline-block;margin-top:24px;background:var(--black);color:white;padding:12px 28px;border-radius:4px;text-decoration:none;font-size:13px;font-weight:500;box-shadow:3px 3px 0 var(--pink);transition:transform 0.15s,box-shadow 0.15s}
+.cta-email:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pink)}
+.connect-right{background:var(--cream);padding:64px 48px;display:flex;flex-direction:column;justify-content:center}
+.social-link{display:flex;align-items:center;gap:16px;text-decoration:none;padding:16px 20px;background:white;border:2px solid var(--black);border-radius:10px;margin-bottom:14px;box-shadow:3px 3px 0 var(--black);transition:transform 0.15s,box-shadow 0.15s}
+.social-link:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black)}
+.social-icon{width:38px;height:38px;border-radius:8px;border:2px solid var(--black);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.li{background:#0a66c2;color:white;border-color:#0a66c2}
+.yt{background:#ff0000;color:white;border-color:#ff0000}
+.em{background:var(--black);color:white}
+.social-name{font-size:14px;font-weight:600;color:var(--black)}
+.social-handle{font-size:11px;color:#888;margin-top:2px}
+.social-arr{margin-left:auto;color:#aaa;font-size:16px}
+footer{background:var(--black);padding:32px 48px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--black)}
+.footer-name{font-family:'Inter',sans-serif;font-size:16px;font-weight:900;color:white;letter-spacing:0.1em;text-transform:uppercase}
+.footer-squiggle{font-family:'Caveat',cursive;font-size:16px;color:var(--mint)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.3)}
+@media(max-width:860px){
+  .hero,#about,#experience,#connect{grid-template-columns:1fr}
+  .hero-left,.about-left,.about-right,.exp-left,.exp-right,.connect-left,.connect-right{padding:48px 28px}
+  .work-grid{grid-template-columns:1fr}
+  .research-intro{grid-template-columns:1fr}
+  .research-grid{grid-template-columns:1fr}
+  #research{padding:48px 28px}
+  footer{padding:24px 28px;flex-direction:column;gap:10px;text-align:center}
+  .hero-right{min-height:400px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-name">ZHIYA JIN</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="doodle-star" style="top:12%;right:15%;transform:rotate(20deg)">✦</span>
+    <span class="doodle-star" style="bottom:18%;left:8%;font-size:28px;transform:rotate(-10deg)">★</span>
+    <p class="hero-eyebrow">Media & Communication · Singapore</p>
+    <h1 class="hero-name-big">ZHIYA<br><em>JIN</em></h1>
+    <p class="hero-tagline">Storyteller. Strategist.<br>Content creator in the making.</p>
+    <div class="hero-pills">
+      <span class="pill">Video Production</span>
+      <span class="pill">News Media</span>
+      <span class="pill">Public Relations</span>
+      <span class="pill">Content Strategy</span>
+      <span class="pill">Scriptwriting</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#connect" class="btn-primary">Let's connect ✦</a>
+      <a href="#work" class="btn-ghost">View my work →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <span class="doodle d1">✦ media</span>
+    <span class="doodle d2">storytelling</span>
+    <span class="doodle d3">✿ PR</span>
+    <span class="doodle d4">★</span>
+    <div class="hero-avatar-wrap">
+      <img src="https://i.ibb.co/YvNJkxw/aa5d0885f5d893e91710d9d0768579d0.jpg" alt="Zhiya Jin">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-left">
+    <p class="section-eyebrow">About me</p>
+    <h2 class="about-headline">I care about why<br>some content <em>stays</em><br>with you.</h2>
+    <div class="about-body">
+      <p>Second-year Communication student at the University of Newcastle, Singapore — double majoring in News Media and Public Relations.</p>
+      <p>What drives me isn't just making content. It's understanding how it connects, why it resonates, and what it leaves behind.</p>
+      <p>Working toward postgraduate studies in Communication Studies, with a focus on digital media, audience engagement, and cross-cultural communication.</p>
+    </div>
+    <div class="about-contact">
+      <p>📍 Singapore · UoN PSB Campus</p>
+      <p>✉️ C3570419@uon.edu.au</p>
+    </div>
+  </div>
+  <div class="about-right">
+    <p class="section-eyebrow" style="color:rgba(0,0,0,0.5)">What I'm into</p>
+    <h2 class="section-heading" style="font-size:32px;margin-bottom:4px">INTERESTS</h2>
+    <div class="interests-list">
+      <div class="interest-row"><span class="interest-icon">📡</span><span class="interest-text">Content Strategy & Digital Communication</span></div>
+      <div class="interest-row"><span class="interest-icon">🎞️</span><span class="interest-text">Visual Communication & Media Analysis</span></div>
+      <div class="interest-row"><span class="interest-icon">🔍</span><span class="interest-text">Audience Research & Engagement</span></div>
+      <div class="interest-row"><span class="interest-icon">📰</span><span class="interest-text">News Media & Public Relations</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="work-header">
+    <div>
+      <p class="section-eyebrow">Brand & content work</p>
+      <h2 class="section-heading">PROJECTS</h2>
+    </div>
+    <span class="work-squiggle">click to watch ↓</span>
+  </div>
+  <div class="work-grid">
+    <a href="https://youtu.be/DEIXzZ3WuH4" target="_blank" class="work-card">
+      <img src="https://img.youtube.com/vi/DEIXzZ3WuH4/maxresdefault.jpg" alt="A little about Zhiya Jin">
+      <div class="work-overlay"><span class="work-tag">✦ Personal · Intro</span><p class="work-title-text">A little about Zhiya Jin</p></div>
+      <div class="work-play">▶</div>
+    </a>
+    <a href="https://youtu.be/_rQtIJ3_t9A" target="_blank" class="work-card">
+      <img src="https://img.youtube.com/vi/_rQtIJ3_t9A/maxresdefault.jpg" alt="The Silk & Porcelain House">
+      <div class="work-overlay"><span class="work-tag">✦ 丝韵青瓷 · Brand</span><p class="work-title-text">The Silk & Porcelain House</p></div>
+      <div class="work-play">▶</div>
+    </a>
+    <a href="https://youtu.be/Gbwdp6Okso4" target="_blank" class="work-card">
+      <img src="https://img.youtube.com/vi/Gbwdp6Okso4/maxresdefault.jpg" alt="Pingshe Beijing Opera">
+      <div class="work-overlay"><span class="work-tag">✦ 平社 · Culture</span><p class="work-title-text">Pingshe Beijing Opera</p></div>
+      <div class="work-play">▶</div>
+    </a>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="exp-left">
+    <p class="section-eyebrow" style="color:var(--mint)">Work experience</p>
+    <h2 class="section-heading" style="color:white;margin-bottom:40px">EXPERIENCE</h2>
+    <div class="exp-item">
+      <p class="exp-period">Jul 2025 – Jun 2026 · 1 year</p>
+      <p class="exp-role">Social Media Content Operator</p>
+      <p class="exp-company">The Silk & Porcelain House · Internship</p>
+      <p class="exp-desc">Managed official Xiaohongshu account — content planning, copywriting, visual layout. Grew total likes & saves to 1,226. Aligned social output with offline pop-up events and market promotions.</p>
+    </div>
+    <div class="exp-item">
+      <p class="exp-period">Jan – May 2026 · 5 months</p>
+      <p class="exp-role">Content Creator · Cultural Promotion</p>
+      <p class="exp-company">Pingshe Beijing Opera Association · Freelance</p>
+      <p class="exp-desc">Wrote bilingual scripts for Peking Opera promotional videos. Coordinated on-site shooting, translated on-camera interviews, and handled full post-production editing.</p>
+    </div>
+  </div>
+  <div class="exp-right">
+    <p class="section-eyebrow">Education</p>
+    <h2 class="section-heading" style="margin-bottom:28px">STUDIES</h2>
+    <div class="edu-card">
+      <p class="edu-school">University of Newcastle</p>
+      <p class="edu-degree">Bachelor of Communication</p>
+      <p class="edu-degree">Double Major — News Media & Public Relations</p>
+      <p class="edu-period">Jan 2026 – May 2027</p>
+      <span class="edu-badge">78 · Distinction average</span>
+    </div>
+    <div class="edu-card">
+      <p class="edu-school">PSB Academy</p>
+      <p class="edu-degree">Certificate in Communication and Media Studies</p>
+      <p class="edu-period">Aug – Dec 2024</p>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="research-intro">
+    <div>
+      <p class="section-eyebrow">Areas of focus</p>
+      <h2 class="section-heading">RESEARCH<br>INTERESTS</h2>
+    </div>
+    <div class="research-grid">
+      <div class="research-card"><div class="research-num">01</div><p class="research-area">Digital Media & Platform Studies</p><p class="research-desc">How platforms shape which stories get told — and which ones don't.</p></div>
+      <div class="research-card"><div class="research-num">02</div><p class="research-area">Audience Engagement & Behaviour</p><p class="research-desc">Why some content resonates while most disappears — the psychology of attention.</p></div>
+      <div class="research-card"><div class="research-num">03</div><p class="research-area">Cross-Cultural Communication</p><p class="research-desc">Storytelling across languages and media — from Peking Opera to social feeds.</p></div>
+      <div class="research-card"><div class="research-num">04</div><p class="research-area">AR & Immersive Media Identity</p><p class="research-desc">How digital identity is constructed in increasingly immersive environments.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="connect-left">
+    <p class="section-eyebrow" style="color:rgba(0,0,0,0.5)">Let's talk</p>
+    <h2 class="section-heading">BOOK A SESSION</h2>
+    <p class="connect-intro">Open to collaboration, coffee chats, and conversations about media, content, and storytelling.</p>
+    <div class="booking-card" onclick="window.location.href='mailto:C3570419@uon.edu.au?subject=Coffee Chat'">
+      <span class="booking-icon">☕</span>
+      <div><p class="booking-name">Coffee Chat</p><p class="booking-desc">30 mins · casual conversation about media & comms</p></div>
+      <span class="booking-arr">→</span>
+    </div>
+    <div class="booking-card" onclick="window.location.href='mailto:C3570419@uon.edu.au?subject=Collaboration'">
+      <span class="booking-icon">🤝</span>
+      <div><p class="booking-name">Collaboration Consult</p><p class="booking-desc">45 mins · content strategy, video, or PR projects</p></div>
+      <span class="booking-arr">→</span>
+    </div>
+    <a href="mailto:C3570419@uon.edu.au" class="cta-email">Send me a message ✦</a>
+  </div>
+  <div class="connect-right">
+    <p class="section-eyebrow">Find me online</p>
+    <h2 class="section-heading" style="margin-bottom:28px">LINKS</h2>
+    <a href="https://www.linkedin.com/in/zhiya-jin-776520417" target="_blank" class="social-link">
+      <div class="social-icon li">in</div>
+      <div><p class="social-name">LinkedIn</p><p class="social-handle">Zhiya Jin</p></div>
+      <span class="social-arr">↗</span>
+    </a>
+    <a href="http://www.youtube.com/@ZhiyaJin" target="_blank" class="social-link">
+      <div class="social-icon yt">▶</div>
+      <div><p class="social-name">YouTube</p><p class="social-handle">@ZhiyaJin</p></div>
+      <span class="social-arr">↗</span>
+    </a>
+    <a href="mailto:C3570419@uon.edu.au" class="social-link">
+      <div class="social-icon em">✉</div>
+      <div><p class="social-name">Email</p><p class="social-handle">C3570419@uon.edu.au</p></div>
+      <span class="social-arr">↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-name">ZHIYA JIN</p>
+  <p class="footer-squiggle">✦ media · storytelling · strategy ✦</p>
+  <p class="footer-copy">© 2026 · Singapore</p>
+</footer>
+
+<script>
+document.querySelectorAll('.booking-card').forEach(el=>{
+  el.addEventListener('click',()=>{window.location.href='mailto:C3570419@uon.edu.au?subject=Booking Request'})
+})
+</script>
+</body>
+</html>
